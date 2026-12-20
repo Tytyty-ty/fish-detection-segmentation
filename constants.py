@@ -1,0 +1,68 @@
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+DEFAULT_FISH_DATASET_DIR = Path("datasets/fish")
+DEFAULT_FISH_DATASET_CONFIG = DEFAULT_FISH_DATASET_DIR / "data.yaml"
+DEFAULT_PEIXOS_ARCHIVE = Path("datasets/peixos-fish/source.tar.gz")
+DEFAULT_NEGATIVE_IMAGES_DIR = Path("images/negative")
+DEFAULT_AQUARIUM_DATASET_DIR = Path("datasets/fish-aquarium")
+SAM_WEIGHTS_FILENAME = "sam_b.pt"
+DEFAULT_WEBCAM_SOURCE_DIR = PROJECT_ROOT / "images" / "webcam_training" / "raw"
+DEFAULT_LOCAL_EXAMPLES_SOURCE_DIR = PROJECT_ROOT / "images" / "test"
+DEFAULT_SAM_WEIGHTS_PATH = PROJECT_ROOT / SAM_WEIGHTS_FILENAME
+
+DEFAULT_RUNS_DIR = Path("runs/segment")
+DEFAULT_RUN_NAME = "fish"
+DEFAULT_TRAINED_WEIGHTS = DEFAULT_RUNS_DIR / DEFAULT_RUN_NAME / "weights" / "best.pt"
+DEFAULT_PROJECT_TRAINED_WEIGHTS = PROJECT_ROOT / DEFAULT_TRAINED_WEIGHTS
+DEFAULT_IMAGE_RESULTS_DIR = PROJECT_ROOT / "images" / "results"
+DEFAULT_VIDEO_RESULTS_DIR = PROJECT_ROOT / "videos" / "results"
+
+DEFAULT_BASE_MODEL_WEIGHTS = "yolo11n-seg.pt"
+FISH_CLASS_ID = 0
+FISH_CLASS_NAME = "fish"
+
+PEIXOS_DATASET_URL = (
+    "https://huggingface.co/datasets/Francesco/peixos-fish/resolve/main/"
+    "dataset.tar.gz?download=true"
+)
+PEIXOS_SOURCE_ROOT = "peixos-fish"
+PEIXOS_SPLITS = {"train": "train", "valid": "val", "test": "test"}
+PEIXOS_FISH_CATEGORY_NAMES = frozenset({"peixos", "peix", "fish", "fishes"})
+
+AQUARIUM_DATASET_ID = "LibreYOLO/aquarium-qlnqy"
+AQUARIUM_DATASET_URL = "https://huggingface.co/datasets/LibreYOLO/aquarium-qlnqy"
+AQUARIUM_LICENSE = "CC BY 4.0"
+AQUARIUM_FISH_CLASS_IDS = frozenset({0, 4, 6})
+AQUARIUM_NON_FISH_CLASS_IDS = frozenset({1, 2, 3, 5})
+
+FISHVISTA_DATASET_ROOT = (
+    "https://huggingface.co/datasets/imageomics/fish-vista/resolve/main"
+)
+FISHVISTA_METADATA_URL = f"{FISHVISTA_DATASET_ROOT}/segmentation_train.csv?download=true"
+FISHVISTA_ALLOWED_LICENSES = frozenset({"CC0", "CC BY", "CC BY 4.0"})
+DATASET_DOWNLOAD_USER_AGENT = "fish-detection-segmentation/1.0"
+
+DEFAULT_EPOCHS = 50
+DEFAULT_IMAGE_SIZE = 640
+DEFAULT_BATCH_SIZE = 4
+DEFAULT_TRAIN_DEVICE: str | None = None
+DEFAULT_CPU_DEVICE = "cpu"
+DEFAULT_WORKERS = 0
+DEFAULT_PATIENCE = 15
+DEFAULT_RANDOM_SEED = 42
+DEFAULT_CONFIDENCE = 0.25
+DEFAULT_CAMERA_INDEX = 0
+DEFAULT_AQUARIUM_EVAL_IMAGE_SIZE = 416
+DEFAULT_IOU_THRESHOLD = 0.5
+
+DEFAULT_AQUARIUM_IMAGE_COUNT = 150
+DEFAULT_FISHVISTA_IMAGE_COUNT = 400
+DEFAULT_LOCAL_EXAMPLE_REPEATS = 20
+DEFAULT_LOCAL_NEGATIVE_REPEATS = 20
+DEFAULT_WEBCAM_POSITIVE_REPEATS = 10
+DEFAULT_WEBCAM_NEGATIVE_REPEATS = 5
+DEFAULT_CAPTURE_FRAME_COUNT = 10
+AQUARIUM_TRAIN_REPEATS = 2
